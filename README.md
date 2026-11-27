@@ -22,10 +22,10 @@ Open http://127.0.0.1:4173.
 - `scripts/scroll-scenes.js`: stacked project panels, sticky process progress, and scroll-triggered text/image effects.
 - `scripts/portfolio.js`: project preview content, navigation, motion, and accessibility preferences.
 - `assets/images/projects/`: live hero screenshots from the product sites, the local portfolio redesign, and a Fredelle Jewels product photograph.
-- `assets/images/`: original assets, including the retained Global Adventures screenshot. The portrait is not displayed.
+- `assets/images/`: original assets. The portrait is not displayed.
 - `resumedev.pdf`: approved one-page CV, with current Properties Haven and Parallel roles. The résumé link includes a content version so returning visitors receive the updated file.
 
-When changing a project, update both its HTML link/card and its entry in the `projects` object. Global Adventures is retained from the original portfolio. Current selected products: Properties Haven, Parallel, Worlds, GrowLarge Digital, Wisdom Osara, Procure, Fredelle Jewels, EMBER, and Global Adventures. Properties Haven, Parallel and Worlds show the technology stacks provided by Wisdom. Worlds is an iOS and Android mobile app with real-time calling and a Next.js companion website. GrowLarge’s stack remains unspecified until confirmed.
+When changing a project, update both its HTML link/card and its entry in the `projects` object. Current selected products: Properties Haven, Parallel, Worlds, GrowLarge Digital, Wisdom Osara, Procure, Fredelle Jewels, and EMBER. Properties Haven, Parallel and Worlds show the technology stacks provided by Wisdom. Worlds is an iOS and Android mobile app with real-time calling and a Next.js companion website. The Properties Haven and Worlds project previews include App Store and Google Play links. GrowLarge’s stack remains unspecified until confirmed.
 
 Animation follows the device’s reduced-motion preference automatically. The full-screen hero uses a full-bleed monochrome studio image, subtle image layering, floating navigation, a prominent name, and an oversized two-line “Full stack developer.” headline. A short creativity line and two links complete the introduction. It stays face-free. Anton is self-hosted alongside its OFL license. Five staggered shutters animate away before the hero reveals; skip and Escape dismiss them. Deep links and reduced motion bypass the intro. The mobile navigation covers the viewport with a curtain entrance and staggered links, locks background scrolling, and keeps keyboard focus in the menu until dismissal. Without JavaScript, content remains visible.
 
@@ -55,7 +55,7 @@ Procure’s homepage screenshot was captured from https://procure-platform-nine.
 
 Fredelle Jewels is a Next.js App Router storefront built with React, TypeScript, and CSS animations. Customers browse jewelry and open Instagram to place orders. Its project image, `assets/images/projects/fredelle-jewels.jpg`, is the brand’s gold disc necklace and earrings photograph copied from the storefront’s `public/assets/gold-disc.jpg`; it is a product photograph, not a website screenshot. The storefront is live at https://fredelle-jewels.vercel.app/.
 
-EMBER is a fictional fire-grill restaurant concept built with Next.js, React, TypeScript, Express, MongoDB, and GSAP. It appears before Global Adventures. The public landing page and menu are live at https://ember-restaurant-iota.vercel.app/; hosted ordering and online payments are not enabled, as checked on 2026-10-14. The project dialog states that limitation. Its homepage screenshot, captured on 2026-10-07, is stored as `assets/images/projects/ember.png`.
+EMBER is a fictional fire-grill restaurant concept built with Next.js, React, TypeScript, Express, MongoDB, and GSAP. The public landing page and menu are live at https://ember-restaurant-iota.vercel.app/; hosted ordering and online payments are not enabled, as checked on 2026-10-14. The project dialog states that limitation. Its homepage screenshot, captured on 2026-10-07, is stored as `assets/images/projects/ember.png`.
 
 ## Pinning regression checks
 

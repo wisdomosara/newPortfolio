@@ -211,6 +211,8 @@
         "Property discovery across Nigeria, with natural-language search.",
       technologies: ["Next.js", "Tailwind CSS", "Express", "MongoDB", "PostHog", "AI automations"],
       url: "https://www.propertieshaven.com/",
+      appStore: "https://apps.apple.com/app/id6826087133",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.haven.marketplace",
     },
     parallel: {
       title: "Parallel",
@@ -227,9 +229,10 @@
       image: "projects/worlds.jpg",
       alt: "Worlds hero with microdose humanity and early-access signup",
       description: "An iOS and Android mobile app with real-time calling, built with React Native, Express and MongoDB. The companion website is built with Next.js.",
-      note: "Available on the App Store and Google Play.",
       technologies: ["React Native", "Express", "MongoDB", "Real-time calls", "Next.js (website)"],
       url: "https://wrlds.co/",
+      appStore: "https://apps.apple.com/app/id6761148487",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.worldsapp.worlds",
     },
     growlarge: {
       title: "GrowLarge Digital",
@@ -250,16 +253,6 @@
       technologies: ["HTML", "CSS", "JavaScript"],
       url: "https://wisdomosara.com/",
       note: "Preview of the new portfolio redesign.",
-    },
-    adventure: {
-      title: "Global Adventures",
-      category: "INTERACTION EXPERIMENT",
-      image: "slide.jpg",
-      alt: "Global Adventures interactive travel slideshow with a sunset landscape",
-      description:
-        "An interactive travel slideshow exploring movement and destinations.",
-      technologies: ["React", "CSS animation"],
-      url: "https://wisdomosara.github.io/slide",
     },
   };
 
@@ -287,6 +280,15 @@
         screenshot.src = "./assets/images/" + project.image;
         screenshot.alt = project.alt;
         document.getElementById("dialog-link").href = project.url;
+        for (const [id, url] of [
+          ["dialog-app-store", project.appStore],
+          ["dialog-google-play", project.googlePlay],
+        ]) {
+          const storeLink = document.getElementById(id);
+          storeLink.hidden = !url;
+          if (url) storeLink.href = url;
+          else storeLink.removeAttribute("href");
+        }
         const tags = document.getElementById("dialog-tech");
         tags.hidden = project.technologies.length === 0;
         const note = document.getElementById("dialog-note");
