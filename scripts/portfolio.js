@@ -184,8 +184,8 @@
     fredelle: {
       title: "Fredelle Jewels",
       category: "JEWELRY STOREFRONT",
-      image: "projects/fredelle-jewels.jpg",
-      alt: "Fredelle Jewels gold disc necklace and matching drop earrings on a white display bust",
+      image: "projects/fredelle-homepage.webp",
+      alt: "Fredelle Jewels storefront with the headline “A little gold. A lot of you.” beside a gold necklace and earrings",
       description:
         "A white-and-gold jewelry storefront with animated collections, product details, and Instagram ordering.",
       technologies: ["Next.js", "React", "TypeScript", "CSS animation"],
@@ -258,7 +258,33 @@
 
   const dialog = document.querySelector(".project-dialog");
   if (typeof dialog.showModal === "function") {
+    const dialogScroll = dialog.querySelector(".dialog-scroll");
+    let opener;
+    let pressedBackdrop = false;
+
+    function dismissProject() {
+      if (!dialog.classList.contains("is-visible")) return;
+      dialog.classList.remove("is-visible");
+      const transitions = motionEnabled ? dialog.getAnimations() : [];
+      if (!transitions.length) {
+        dialog.close();
+        return;
+      }
+      // Keep the native focus trap and scroll lock in place during the exit.
+      Promise.allSettled(transitions.map((transition) => transition.finished))
+        .then(() => dialog.close());
+    }
+
+    function isBackdrop(event) {
+      if (event.target !== dialog) return false;
+      const { left, right, top, bottom } = dialog.getBoundingClientRect();
+      return event.clientX < left || event.clientX > right ||
+        event.clientY < top || event.clientY > bottom;
+    }
+
     document.querySelectorAll("[data-project]").forEach((link) => {
+      const card = link.closest(".project-card");
+      link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", (event) => {
         if (
           event.metaKey ||
@@ -271,14 +297,23 @@
         const project = projects[link.dataset.project];
         if (!project) return;
         event.preventDefault();
+        if (dialog.open) return;
+        opener = link;
+        pressedBackdrop = false;
         document.getElementById("dialog-title").textContent = project.title;
         document.getElementById("dialog-category").textContent =
           project.category;
         document.getElementById("dialog-description").textContent =
           project.description;
-        const screenshot = document.getElementById("dialog-image");
+        const screenshot = document.createElement("img");
+        screenshot.id = "dialog-image";
         screenshot.src = "./assets/images/" + project.image;
         screenshot.alt = project.alt;
+        document.getElementById("dialog-image").replaceWith(screenshot);
+        dialog.style.setProperty(
+          "--project-tone",
+          card.style.getPropertyValue("--project-tone"),
+        );
         document.getElementById("dialog-link").href = project.url;
         for (const [id, url] of [
           ["dialog-app-store", project.appStore],
@@ -296,33 +331,51 @@
         note.hidden = !project.note;
         tags.replaceChildren(
           ...project.technologies.map((technology) => {
-            const tag = document.createElement("span");
+            const tag = document.createElement("li");
             tag.textContent = technology;
             return tag;
           }),
         );
-        document.body.classList.add("modal-open");
+        root.style.setProperty(
+          "--modal-scrollbar-width",
+          `${window.innerWidth - root.clientWidth}px`,
+        );
+        // Stop any anchor or focus scroll already moving the page behind the dialog.
+        window.scrollTo({ top: window.scrollY, behavior: "instant" });
+        root.classList.add("modal-open");
         dialog.showModal();
-        dialog.scrollTop = 0;
-        document.querySelector(".dialog-close").focus({ preventScroll: true });
+        dialogScroll.scrollTop = 0;
+        if (motionEnabled) {
+          // Use the activation point for both the entrance and the return to the card.
+          const bounds = dialog.getBoundingClientRect();
+          const trigger = link.querySelector(".project-view").getBoundingClientRect();
+          const x = event.detail ? event.clientX : trigger.left + trigger.width / 2;
+          const y = event.detail ? event.clientY : trigger.top + trigger.height / 2;
+          const percent = (offset, size) => Math.max(0, Math.min(100, 100 * offset / size));
+          dialog.style.transformOrigin =
+            `${percent(x - bounds.left, bounds.width)}% ${percent(y - bounds.top, bounds.height)}%`;
+        }
+        dialog.classList.add("is-visible");
       });
     });
-    document
-      .querySelector(".dialog-close")
-      .addEventListener("click", () => dialog.close());
+    dialog.querySelector(".dialog-close").addEventListener("click", dismissProject);
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      dismissProject();
+    });
+    dialog.addEventListener("pointerdown", (event) => {
+      pressedBackdrop = isBackdrop(event);
+    });
     dialog.addEventListener("click", (event) => {
-      const bounds = dialog.getBoundingClientRect();
-      if (
-        event.target === dialog &&
-        (event.clientX < bounds.left ||
-          event.clientX > bounds.right ||
-          event.clientY < bounds.top ||
-          event.clientY > bounds.bottom)
-      )
-        dialog.close();
+      if (pressedBackdrop && isBackdrop(event)) dismissProject();
+      pressedBackdrop = false;
     });
     dialog.addEventListener("close", () => {
-      document.body.classList.remove("modal-open");
+      if (dialog.open) return;
+      opener?.focus({ preventScroll: true });
+      opener = undefined;
+      root.classList.remove("modal-open");
+      root.style.removeProperty("--modal-scrollbar-width");
     });
   }
 })();

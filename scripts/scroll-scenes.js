@@ -127,7 +127,8 @@
   // Keyboard focus on a covered card brings its natural position back into view.
   cards.forEach((card, index) =>
     card.addEventListener("focusin", (event) => {
-      if (!pinned || !event.target.matches(":focus-visible")) return;
+      if (!pinned || root.classList.contains("modal-open") ||
+        !event.target.matches(":focus-visible")) return;
       const gap = parseFloat(getComputedStyle(track).rowGap) || 0;
       const before = cards
         .slice(0, index)
