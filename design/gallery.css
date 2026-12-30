@@ -1,0 +1,1005 @@
+@import url("./pinned.css?v=pin-motion-1");
+
+/* The image owns the viewport. The header and caption sit above both
+   sides of the reveal, so the wipe never cuts through a line of type. */
+#work.pinned {
+  --pad: clamp(20px, 4.3vw, 98px);
+  --bar: clamp(68px, 11svh, 124px);
+  --bottom: clamp(22px, 5.8svh, 92px);
+}
+#work.pinned .work-pin {
+  display: block;
+  max-width: none;
+  padding: 0;
+}
+#work.pinned .work-directory {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  padding-inline: var(--pad);
+  height: var(--bar);
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  gap: 2vw;
+}
+#work.pinned .section-heading {
+  margin: 0;
+  gap: 1.7vw;
+}
+#work.pinned #work-title {
+  font-size: clamp(24px, 2.25vw, 46px);
+}
+#work.pinned .folio {
+  color: #ffffffb8;
+  border-left: 1px solid #ffffff5c;
+  padding-left: 1.7vw;
+}
+#work.pinned .project-index {
+  display: flex;
+  gap: 0.35vw;
+}
+#work.pinned .project-index button {
+  justify-content: center;
+  width: clamp(36px, 3.4vw, 68px);
+  height: 44px;
+  position: relative;
+  border: none;
+  color: #ffffffc9;
+  background: none;
+}
+#work.pinned .project-index button span {
+  display: none;
+}
+#work.pinned .project-index small {
+  display: block;
+  width: auto;
+  color: inherit;
+  font-size: clamp(13px, 1.05vw, 20px);
+}
+#work.pinned
+  .project-index
+  button:is([aria-pressed="true"], :hover, :focus-visible) {
+  color: #fff;
+}
+#work.pinned .project-index button[aria-pressed="true"]::after {
+  position: absolute;
+  display: block;
+  inset: auto 15% 0;
+  width: auto;
+  height: 2px;
+  clip-path: none;
+  background: var(--accent);
+}
+#work.pinned .project-link {
+  position: relative;
+  height: 100svh;
+  grid-template: "preview" minmax(0, 1fr) / minmax(0, 1fr);
+  padding: 0;
+  gap: 0;
+}
+#work.pinned .project-image {
+  border-radius: 0;
+}
+#work.pinned .work-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #050505b8,
+    transparent 22%,
+    transparent 58%,
+    #06060629 68%,
+    #050505c7 86%,
+    #050505f0
+  );
+}
+#work.pinned .project-info {
+  display: flex;
+  grid-area: auto;
+  align-items: end;
+  position: absolute;
+  inset: auto var(--pad) var(--bottom);
+  z-index: 2;
+  color: white;
+  text-shadow: 0 1px 10px #0004;
+}
+#work.pinned .project-info > div {
+  display: grid;
+  grid-template-columns: minmax(0, 42vw) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  column-gap: 3vw;
+  align-items: end;
+  flex: 1;
+  min-width: 0;
+}
+#work.pinned .project-type {
+  color: #ffffffda;
+  grid-column: 1;
+  margin-bottom: clamp(8px, 1.45svh, 20px);
+  letter-spacing: 0.15em;
+}
+#work.pinned .project-type::before {
+  display: block;
+  background: var(--accent);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+#work.pinned .project-info h3 {
+  display: block;
+  grid-area: 2/1;
+  position: static;
+  height: auto;
+  width: auto;
+  clip-path: none;
+  overflow: visible;
+  font:
+    500 min(4.95vw, 8.8svh)/1.04 "DM Sans",
+    sans-serif;
+  letter-spacing: -0.068em;
+}
+#work.pinned .project-info p {
+  grid-area: 1 / 2 / 3;
+  font-size: clamp(15px, min(1.3vw, 2.3svh), 27px);
+  line-height: 1.42;
+  max-width: 41ch;
+  color: #fff;
+  margin: 0;
+}
+#work.pinned .project-view {
+  align-self: end;
+  margin: 0;
+  padding: 0.87em 1.2em;
+  border: 1px solid #ffffff8c;
+  border-radius: 48px;
+  gap: 1.25em;
+  font-size: clamp(14px, 1.1vw, 21px);
+}
+#work.pinned .project-link:hover .project-view {
+  background: #ffffff20;
+}
+#work.pinned .project-index button:focus-visible {
+  outline-color: white;
+}
+
+/* Keep the actual screen above the copy. Dimensions are relative to the
+   full canvas, including the two extra-wide desktop compositions. */
+#work.pinned .project-image > * {
+  grid-area: 1/1;
+}
+#work.pinned .project-image > span {
+  position: relative;
+  bottom: 5cqh;
+}
+#work.pinned .phones span {
+  width: min(34cqw, 30cqh);
+  padding: 0.7cqmin;
+}
+#work.pinned .display {
+  width: min(79cqw, 105cqh);
+  padding: 1.3cqmin 1.3cqmin 2.5cqmin;
+  border-radius: 2cqmin 2cqmin 0.4cqmin 0.4cqmin;
+}
+#work.pinned .tablet {
+  width: min(79cqw, 85cqh);
+  padding: 2cqmin;
+  border-radius: 3.5cqmin;
+}
+#work.pinned [data-project="portfolio"] .display {
+  width: min(71cqw, 94cqh);
+  margin-right: min(8cqw, 12cqh);
+}
+#work.pinned .handset {
+  width: min(19cqw, 24cqh);
+  padding: 0.6cqmin;
+  justify-self: center;
+  margin-right: 0;
+  margin-left: min(64cqw, 82cqh);
+}
+#work.pinned [data-project="fredelle"] img {
+  width: min(85cqw, 100cqh);
+  position: relative;
+  bottom: 5cqh;
+}
+#work.pinned [data-project="ember"] img {
+  width: min(89cqw, 108cqh);
+  align-self: center;
+  position: relative;
+  bottom: 5cqh;
+  mask-image: none;
+  clip-path: inset(0 1.3% 0 0 round 1cqmin);
+}
+#work.pinned [data-project="worlds"] img {
+  object-position: 50% 45%;
+}
+
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+  #work.pinned {
+    --bar: clamp(96px, 14svh, 126px);
+    --bottom: clamp(22px, 4.2svh, 48px);
+  }
+  #work.pinned .work-directory {
+    flex-direction: column;
+    justify-content: end;
+    align-items: stretch;
+    gap: 4px;
+  }
+  #work.pinned .folio {
+    border: none;
+  }
+  #work.pinned .project-index {
+    gap: 0;
+    justify-content: space-between;
+  }
+  #work.pinned .project-index button {
+    width: 11%;
+    height: 38px;
+  }
+  #work.pinned .project-info {
+    display: block;
+  }
+  #work.pinned .project-info > div {
+    display: block;
+  }
+  #work.pinned .project-info h3 {
+    font-size: min(10.4vw, 6.8svh);
+  }
+  #work.pinned .project-info p {
+    font-size: clamp(15px, 1.94svh, 21px);
+    margin-top: 1.45svh;
+  }
+  #work.pinned .project-view {
+    margin-top: 2.5svh;
+    padding: 0.75em 1em;
+  }
+  #work.pinned .work-track::after {
+    background: linear-gradient(
+      #090909d9,
+      #09090960 12%,
+      transparent 23%,
+      transparent 43%,
+      #08080850 54%,
+      #080808db 72%,
+      #060606fa
+    );
+  }
+  #work.pinned .project-image > span,
+  #work.pinned [data-project="fredelle"] img {
+    bottom: 10cqh;
+  }
+  #work.pinned .phones span:first-child {
+    width: min(48cqw, 23cqh);
+  }
+  #work.pinned .phones span:not(:first-child) {
+    width: min(34cqw, 18cqh);
+  }
+  #work.pinned .display {
+    width: min(84cqw, 74cqh);
+  }
+  #work.pinned [data-project="portfolio"] .display {
+    width: min(74cqw, 66cqh);
+  }
+  #work.pinned .handset {
+    width: min(21cqw, 18cqh);
+    margin-left: min(66cqw, 58cqh);
+  }
+  #work.pinned .tablet {
+    width: min(83cqw, 56cqh);
+  }
+  #work.pinned [data-project="fredelle"] img {
+    width: min(88cqw, 72cqh);
+  }
+  #work.pinned [data-project="ember"] img {
+    width: min(91cqw, 78cqh);
+    bottom: 10cqh;
+  }
+  #work.pinned [data-project="worlds"] .project-image::before {
+    background: url("../assets/images/projects/worlds.jpg") center/cover;
+    filter: blur(20px);
+  }
+  #work.pinned [data-project="worlds"] img {
+    height: min(108cqw, 72cqh);
+    position: relative;
+    bottom: 10cqh;
+    mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+  }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  #work.pinned .phones span:first-child {
+    width: 19cqh;
+  }
+  #work.pinned .phones span:not(:first-child) {
+    width: 15cqh;
+  }
+  #work.pinned .work-track::after {
+    background: linear-gradient(
+      #090909d9,
+      #09090966 16%,
+      transparent 30%,
+      transparent 44%,
+      #080808d9 65%,
+      #060606fa
+    );
+  }
+}
+@media (max-height: 620px) and (min-aspect-ratio: 6/5) {
+  #work.pinned {
+    --bar: 52px;
+    --bottom: 14px;
+    --pad: 3vw;
+  }
+  #work.pinned .work-directory {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #work.pinned #work-title {
+    font-size: 20px;
+  }
+  #work.pinned .project-index button {
+    width: clamp(34px, 5vw, 44px);
+    height: 38px;
+  }
+  #work.pinned .project-info {
+    display: flex;
+  }
+  #work.pinned .project-info > div {
+    display: grid;
+    grid-template-columns: minmax(0, 38vw) minmax(0, 1fr);
+    column-gap: 2vw;
+  }
+  #work.pinned .project-info h3 {
+    font-size: min(4.7vw, 8svh);
+  }
+  #work.pinned .project-type {
+    margin-bottom: 4px;
+  }
+  #work.pinned .tablet {
+    width: min(79cqw, 61cqh);
+  }
+  #work.pinned .project-info p {
+    font-size: 13px;
+    margin: 0;
+  }
+  #work.pinned .project-view {
+    font-size: 12px;
+    margin: 0;
+    padding: 0.65em;
+  }
+  #work.pinned .work-track::after {
+    background: linear-gradient(
+      #050505bf,
+      transparent 26%,
+      transparent 48%,
+      #050505df 82%,
+      #050505fa
+    );
+  }
+}
+
+@media (max-height: 520px) and (orientation: portrait) {
+  #work.pinned {
+    --bar: 82px;
+    --bottom: 14px;
+  }
+  #work.pinned .project-image > span,
+  #work.pinned [data-project="fredelle"] img,
+  #work.pinned [data-project="ember"] img {
+    bottom: 12cqh;
+  }
+  #work.pinned .tablet {
+    width: 45cqh;
+  }
+  #work.pinned .display,
+  #work.pinned [data-project="portfolio"] .display {
+    width: 55cqh;
+  }
+  #work.pinned [data-project="fredelle"] img {
+    width: 55cqh;
+  }
+  #work.pinned [data-project="ember"] img {
+    width: 60cqh;
+  }
+  #work.pinned .phones span:first-child {
+    width: 17cqh;
+  }
+}
+@media (max-width: 530px) and (max-height: 400px) and (min-aspect-ratio: 6/5) {
+  #work.pinned .project-info > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #work.pinned .project-info p {
+    grid-area: 3/1;
+    margin-top: 4px;
+  }
+  #work.pinned .folio {
+    display: none;
+  }
+  #work.pinned .project-type {
+    font-size: 9px;
+  }
+  #work.pinned .project-index button {
+    width: 7vw;
+  }
+}
+
+/* The editorial sections move the illustrations, keeping type at full contrast. */
+#about,
+#approach {
+  --orange: #ff5828;
+  --night: #141412;
+  --space: clamp(48px, 5.7vw, 104px);
+}
+#about {
+  color: var(--night);
+  background: #f5f2ea;
+  padding: 0;
+}
+#about .page-width {
+  display: grid;
+  grid-template-columns: 56% 44%;
+  grid-template-areas: "top top" "title eye" "bio eye" "tools tools";
+  padding-block: clamp(34px, 3.4vw, 64px);
+}
+#about .reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+#about .about-topline {
+  grid-area: top;
+  align-items: center;
+  margin: 0 0 var(--space);
+}
+#about .about-topline p,
+#approach h2 {
+  font:
+    500 clamp(26px, 2.25vw, 46px)/1.1 "DM Sans",
+    sans-serif;
+  letter-spacing: -0.058em;
+}
+#about .about-topline em,
+#approach h2 em {
+  font-size: 1.2em;
+  letter-spacing: -0.035em;
+}
+#about .about-topline span {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font-size: clamp(13px, 1.08vw, 20px);
+  letter-spacing: -0.02em;
+  color: #494944;
+}
+#about .about-topline span::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: var(--orange);
+}
+#about-title {
+  grid-area: title;
+  font:
+    500 min(6.38vw, 111px)/1.02 "DM Sans",
+    sans-serif;
+  letter-spacing: -0.078em;
+  text-transform: none;
+  align-self: end;
+}
+#about-title > span {
+  transform: none;
+  background: none;
+  color: inherit;
+  width: auto;
+  margin: 0;
+}
+#about-title > span:last-child {
+  font:
+    italic 400 1.32em/0.98 "Instrument Serif",
+    serif;
+  letter-spacing: -0.045em;
+}
+#about .eye {
+  grid-area: eye;
+  width: 100%;
+  align-self: center;
+  transform: rotate(-18deg);
+}
+.scroll-motion #about .eye {
+  transform: rotate(calc(10deg - var(--line-fill, 1) * 28deg));
+}
+.scroll-motion #about .eye circle {
+  transform: scale(calc(0.65 + var(--line-fill, 1) * 0.35));
+}
+#about .about-bottom {
+  grid-area: bio;
+  display: block;
+  align-self: start;
+  margin-top: clamp(22px, 2.2vw, 40px);
+}
+#about .about-bottom p {
+  font-size: clamp(16px, 1.43vw, 25px);
+  line-height: 1.5;
+  letter-spacing: -0.027em;
+  color: #454541;
+  max-width: min(42ch, 90%);
+  text-wrap: pretty;
+}
+#about .about-resume {
+  border: 1px solid #aaa9a1;
+  margin-top: clamp(20px, 2.2vw, 40px);
+  padding: 0.85em 1.2em;
+  font-size: clamp(14px, 1.1vw, 21px);
+  letter-spacing: -0.03em;
+  gap: 1.25em;
+}
+#about .about-resume span {
+  font-size: 1.2em;
+}
+#about .about-tools {
+  grid-area: tools;
+  margin: var(--space) 0 0;
+  padding: clamp(26px, 2.4vw, 44px) 0 0;
+  font-size: clamp(14px, 1.16vw, 21px);
+  line-height: 1.4;
+  gap: 1em;
+  color: #494944;
+}
+#approach {
+  background: var(--night);
+  color: #faf8f0;
+}
+#approach .process-layout {
+  padding-block: clamp(34px, 3.4vw, 64px) var(--space);
+}
+#approach .process-intro {
+  padding: 0 0 clamp(30px, 3vw, 56px);
+}
+#approach h2 {
+  margin: 0;
+}
+#approach .process-scenes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #ffffff38;
+}
+#approach .process-scene {
+  --gap: clamp(20px, 3vw, 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 0 var(--gap);
+  margin-top: clamp(26px, 3vw, 56px);
+  border: 0;
+}
+#approach .process-scene:first-child {
+  padding-left: 0;
+}
+#approach .process-scene:last-child {
+  padding-right: 0;
+}
+#approach .process-scene + .process-scene {
+  border-left: 1px solid #ffffff38;
+}
+#approach .process-scene::before {
+  display: none;
+}
+#approach .process-index {
+  position: absolute;
+  top: 0;
+  color: var(--orange);
+  font-size: clamp(13px, 1.05vw, 20px);
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+#approach .process-scene h3 {
+  font:
+    500 min(4vw, 74px)/1.1 "DM Sans",
+    sans-serif;
+  letter-spacing: -0.065em;
+  opacity: 1;
+  text-transform: none;
+  transform: none;
+}
+#approach .process-scene > p {
+  transform: none;
+  color: #c0bfb9;
+  margin-top: 1em;
+  font-size: clamp(15px, 1.25vw, 22px);
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+#approach .process-scene svg {
+  width: min(16vw, 280px);
+  align-self: center;
+  margin: 1.5vw auto 3.1vw;
+}
+#approach .layer {
+  transform: translateY(calc(var(--level) * 22px));
+}
+.scroll-motion #approach .focus {
+  transform: rotate(calc((var(--step-fill, 1) - 1) * 60deg))
+    scaleX(calc(0.62 + var(--step-fill, 1) * 0.38));
+}
+.scroll-motion #approach .layer {
+  transform: translateY(
+    calc(var(--level) * (5px + var(--step-fill, 1) * 17px))
+  );
+}
+.scroll-motion #approach .polish {
+  transform: rotate(calc((1 - var(--step-fill, 1)) * 68deg))
+    scale(calc(0.68 + var(--step-fill, 1) * 0.32));
+}
+
+@media (max-width: 740px) {
+  #about .page-width {
+    grid-template-columns: 1fr;
+    grid-template-areas: "top" "title" "eye" "bio" "tools";
+  }
+  #about-title {
+    font-size: min(10.3vw, 66px);
+  }
+  #about .about-topline {
+    margin-bottom: 38px;
+  }
+  #about .eye {
+    width: min(74vw, 330px);
+    margin: 6vw auto 0;
+  }
+  #about .about-bottom p {
+    max-width: 42ch;
+  }
+  #about .about-tools {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1em 6px;
+    margin-top: 34px;
+    font-size: clamp(12px, 3.4vw, 16px);
+  }
+  #approach .process-scenes {
+    grid-template-columns: 1fr;
+  }
+  #approach .process-scene {
+    display: grid;
+    grid-template-columns: 1fr 32%;
+    grid-template-areas: "number art" "name art" "detail art";
+    padding: 30px 0;
+    margin: 0;
+    column-gap: 12px;
+    min-height: 0;
+  }
+  #approach .process-scene + .process-scene {
+    border-left: none;
+    border-top: 1px solid #ffffff38;
+  }
+  #approach .process-scene:last-child {
+    padding-bottom: 0;
+  }
+  #approach .process-index {
+    grid-area: number;
+    position: static;
+    padding-bottom: 14px;
+  }
+  #approach .process-scene h3 {
+    grid-area: name;
+    font-size: clamp(30px, 8.6vw, 46px);
+  }
+  #approach .process-scene > p {
+    grid-area: detail;
+    margin-top: 10px;
+  }
+  #approach .process-scene svg {
+    grid-area: art;
+    margin: 0;
+    width: 100%;
+  }
+}
+
+/* Small screens keep the hero and its actions in one view. */
+@media (max-width: 1024px), (max-height: 650px) {
+  .identity-hero {
+    min-height: 460px;
+  }
+  .identity-name {
+    font-size: min(17vw, 15.5svh);
+  }
+  .identity-copy {
+    bottom: clamp(100px, 16svh, 180px);
+  }
+  .identity-actions {
+    bottom: clamp(22px, 4.6svh, 56px);
+  }
+  .site-header .header-contact,
+  .hero-button,
+  .about-resume,
+  .intro-skip {
+    min-height: 44px;
+    align-items: center;
+  }
+  .contact-whatsapp,
+  .back-top,
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .contact-whatsapp {
+    font-size: 15px;
+    gap: 1em;
+  }
+  .copy-email {
+    padding: 13px;
+  }
+  .site-footer {
+    padding-block: 18px;
+    gap: 12px;
+  }
+  .site-footer > .mono {
+    font-size: 12px;
+  }
+  .footer-links {
+    gap: clamp(10px, 2vw, 24px);
+  }
+  .contact-bottom {
+    padding-bottom: 36px;
+  }
+  .email-row {
+    gap: 6px;
+  }
+  .site-header .desktop-nav a {
+    padding-block: 13px;
+  }
+  .site-header .desktop-nav {
+    padding-block: 0;
+  }
+}
+@media (max-width: 600px) {
+  .js-enabled .menu-toggle {
+    width: 44px;
+    align-items: center;
+    padding: 0;
+  }
+  .js-enabled .site-header .header-contact {
+    margin-right: 10px;
+  }
+  .site-header {
+    padding-right: 14px;
+  }
+  .identity-actions {
+    left: 14px;
+    right: 14px;
+  }
+  .identity-actions .hero-button {
+    justify-content: space-between;
+    width: min(42vw, 166px);
+    padding: 12px 16px;
+  }
+  .identity-copy {
+    bottom: clamp(100px, 15svh, 150px);
+  }
+  .contact-whatsapp {
+    display: flex;
+    margin-top: 18px;
+  }
+  .contact-bottom {
+    padding-bottom: 24px;
+  }
+  .site-footer {
+    gap: 2px 10px;
+    padding-block: 14px;
+  }
+  .site-footer > .mono,
+  .back-top {
+    font-size: 11px;
+  }
+  .footer-links a {
+    font-size: clamp(12px, 3.4vw, 14px);
+  }
+  #work.pinned .project-index button {
+    height: 40px;
+  }
+  #work.pinned .project-view {
+    min-height: 44px;
+  }
+  #approach .process-scene svg {
+    stroke-width: 2;
+  }
+}
+@media (max-width: 360px) {
+  #about .about-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 14px;
+  }
+  .dialog-heading h2 {
+    font-size: 26px;
+  }
+  .dialog-heading .eyebrow {
+    font-size: 10px;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .site-header {
+    height: 64px;
+    padding-inline: 20px;
+  }
+  .identity-hero {
+    min-height: 300px;
+  }
+  .identity-copy {
+    bottom: 50%;
+    translate: 0 50%;
+  }
+  .identity-name {
+    font-size: min(11vw, 16.5svh);
+  }
+  .identity-greeting {
+    font-size: clamp(18px, 5.2svh, 26px);
+    margin-bottom: 2svh;
+  }
+  .identity-tagline {
+    font-size: 14px;
+    margin-top: 2.5svh;
+  }
+  .hero-scroll {
+    position: absolute;
+    right: 24px;
+    top: calc(50% - 21px);
+    margin: 0;
+  }
+  .identity-actions {
+    bottom: 14px;
+    left: 20px;
+    right: 20px;
+    justify-content: space-between;
+  }
+  .identity-actions .hero-button {
+    padding: 9px 14px;
+    gap: 16px;
+    width: auto;
+  }
+  .intro-message > p {
+    font-size: min(15vw, 32svh);
+  }
+  .intro-skip {
+    bottom: 14px;
+  }
+  .project-dialog {
+    max-height: calc(100svh - 20px);
+    width: calc(100% - 24px);
+    max-width: 940px;
+  }
+  .dialog-heading {
+    padding-block: 12px;
+  }
+  .dialog-heading .eyebrow {
+    margin-bottom: 3px;
+  }
+  .dialog-heading h2 {
+    font-size: 26px;
+  }
+  .dialog-close {
+    top: 12px;
+  }
+  .dialog-scroll {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    align-items: start;
+    padding-bottom: 14px;
+  }
+  .dialog-image {
+    height: min(24vw, 50svh);
+    margin-inline: 12px 0;
+  }
+  .dialog-content {
+    display: block;
+    padding-block: 0;
+  }
+  .dialog-meta {
+    max-width: none;
+    margin-top: 12px;
+  }
+  .dialog-links {
+    justify-content: flex-start;
+  }
+  #dialog-description {
+    font-size: 14px;
+  }
+  .contact-section {
+    padding-top: 30px;
+  }
+  .contact-hero {
+    padding-block: 20px;
+  }
+  .contact-hero h2 {
+    font-size: min(7vw, 13svh);
+  }
+  .contact-arrow {
+    position: static;
+    width: 54px;
+    height: 54px;
+    font-size: 34px;
+  }
+  .contact-bottom {
+    display: flex;
+    padding-bottom: 22px;
+  }
+  .contact-whatsapp {
+    margin: 0;
+    font-size: 13px;
+  }
+  .site-header .mobile-nav a {
+    padding-block: 12px;
+    font-size: 23px;
+  }
+  .js-enabled .site-header .mobile-nav {
+    padding-block: 70px 14px;
+  }
+  .site-footer .footer-links {
+    order: initial;
+    width: auto;
+  }
+  #contact .reveal,
+  #contact .contact-hero h2 {
+    opacity: 1;
+    transform: none;
+  }
+  .site-footer {
+    padding-block: 8px;
+  }
+}
+
+/* Let each section link land on its own heading on tall tablets. */
+@media (min-width: 741px) and (orientation: portrait) {
+  #about,
+  #approach {
+    --space: 7svh;
+  }
+  #about .page-width,
+  #approach .process-layout {
+    padding-block: 5svh;
+  }
+  #about .about-topline p,
+  #approach h2 {
+    font-size: 3.8vw;
+  }
+  #about .about-bottom p,
+  #approach .process-scene > p {
+    font-size: clamp(16px, 2.1vw, 22px);
+  }
+  #about .about-tools {
+    font-size: clamp(15px, 1.8vw, 20px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #approach .process-layout {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 57svh;
+  }
+  #approach .process-scene svg {
+    width: 20vw;
+    margin-block: 4svh;
+  }
+  #approach .process-scene h3 {
+    margin-top: 2vw;
+  }
+  #contact .page-width {
+    min-height: calc(46svh - 53px);
+    display: flex;
+    flex-direction: column;
+  }
+  #contact .contact-hero {
+    flex: 1;
+  }
+  #contact .contact-hero h2 {
+    font-size: 10vw;
+  }
+}

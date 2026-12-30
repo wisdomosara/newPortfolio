@@ -1,0 +1,655 @@
+html[data-design="pinned"] {
+  scroll-padding-top: 0;
+  scroll-behavior: auto;
+}
+.identity-image .image-echo {
+  display: none;
+}
+.identity-image img,
+.identity-copy {
+  transform: none;
+}
+
+#work {
+  --pad: clamp(24px, 4.25vw, 98px);
+  --gutter: clamp(20px, 5svh, 72px);
+  --paper: #10100f;
+  --ink: #faf9f5;
+  --accent: #ff6437;
+  --bar: 0px;
+  color: var(--ink);
+  background: var(--paper);
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  overflow-anchor: none;
+}
+#work .work-pin {
+  max-width: 2160px;
+  margin: auto;
+  padding: var(--gutter) var(--pad);
+}
+#work .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 3svh;
+  gap: 10px;
+}
+#work-title {
+  font:
+    500 clamp(26px, 2.3vw, 52px)/1.05 "DM Sans",
+    sans-serif;
+  letter-spacing: -0.06em;
+}
+#work-title em {
+  font:
+    italic 400 1.18em/1 "Instrument Serif",
+    serif;
+  letter-spacing: -0.03em;
+}
+.folio {
+  font:
+    500 clamp(12px, 1vw, 17px) "DM Sans",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-spacing: 0.3em;
+  color: #979792;
+}
+.folio b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.project-index,
+#work:not(.pinned) .folio {
+  display: none;
+}
+#work.pinned .work-runway {
+  height: calc(100svh + var(--projects) * 62svh);
+}
+#work.pinned .work-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.45fr);
+  padding-block: 0;
+  gap: var(--pad);
+  align-items: start;
+}
+#work.pinned .work-directory {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  background: var(--paper);
+}
+#work.pinned .section-heading {
+  margin: 0 0 min(6svh, 5vw);
+}
+#work.pinned .project-index {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.project-index button {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  height: min(8.4svh, 6.25vw, 118px);
+  color: #898986;
+  border-top: 1px solid #ffffff20;
+  background: none;
+  font:
+    500 min(3.04vw, 5.4svh, 65px)/1 "DM Sans",
+    sans-serif;
+  white-space: nowrap;
+  letter-spacing: -0.064em;
+  text-align: left;
+}
+.project-index button:last-child {
+  border-bottom: 1px solid #ffffff20;
+}
+.project-index small {
+  font:
+    500 clamp(10px, 0.88vw, 16px) "DM Sans",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  width: min(3vw, 60px);
+  flex: none;
+}
+.project-index button[aria-pressed="true"],
+.project-index button:focus-visible {
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .project-index button:hover {
+    color: var(--ink);
+  }
+}
+.project-index button[aria-pressed="true"] small {
+  color: var(--accent);
+}
+.project-index button[aria-pressed="true"]::after {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  background: var(--accent);
+  margin-left: auto;
+  clip-path: polygon(
+    0 44%,
+    77% 44%,
+    41% 8%,
+    50% 0,
+    100% 50%,
+    50% 100%,
+    41% 92%,
+    77% 56%,
+    0 56%
+  );
+}
+#work .project-card {
+  transform: none;
+  opacity: 1;
+  transition: none;
+  min-width: 0;
+}
+/* One stage owns the pin. Inactive projects still participate in sizing. */
+#work.pinned .work-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+#work.pinned .project-card {
+  grid-area: 1 / 1;
+}
+#work.pinned .project-card[inert] {
+  visibility: hidden;
+  pointer-events: none;
+}
+#work.pinned .project-info p {
+  min-height: var(--summary-height);
+}
+#work.pinned .project-info h3 {
+  min-height: var(--title-height);
+}
+#work .project-link {
+  display: grid;
+  grid-template: "preview" auto "details" auto / minmax(0, 1fr);
+  padding: 0;
+  align-items: stretch;
+  gap: clamp(16px, 3.2svh, 46px);
+  border-radius: 0;
+  background: none;
+  min-height: 0;
+  color: inherit;
+  box-shadow: none;
+  overflow: visible;
+}
+#work.pinned .project-link {
+  height: calc(100svh - var(--bar));
+  padding-block: var(--gutter);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+#work .project-info {
+  display: flex;
+  gap: clamp(14px, 2.5vw, 52px);
+  justify-content: space-between;
+  align-items: center;
+}
+#work .project-type {
+  font:
+    500 clamp(10px, 0.82vw, 15px)/1.2 "DM Sans",
+    sans-serif;
+  letter-spacing: 0.11em;
+  color: #a5a5a0;
+  margin-bottom: 0.9em;
+}
+#work .project-type::before {
+  display: none;
+}
+#work .project-info h3 {
+  font:
+    500 clamp(30px, 3vw, 62px)/1.1 "DM Sans",
+    sans-serif;
+  letter-spacing: -0.06em;
+}
+@media (min-width: 901px) and (min-aspect-ratio: 11/10) {
+  #work:not(.pinned) .project-link {
+    grid-template: "details preview" auto / 1fr 1.8fr;
+    align-items: center;
+  }
+  #work:not(.pinned) .project-info {
+    display: block;
+  }
+  #work:not(.pinned) .project-info p,
+  #work:not(.pinned) .project-view {
+    margin-top: 1em;
+  }
+  #work.pinned .project-info h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+#work .project-info p {
+  color: #e5e4de;
+  max-width: 44ch;
+  font:
+    400 clamp(16px, 1.43vw, 28px)/1.4 "DM Sans",
+    sans-serif;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+#work .project-view {
+  white-space: nowrap;
+  align-self: end;
+  color: inherit;
+  margin: 0;
+  font:
+    500 clamp(14px, 1.18vw, 22px)/1 "DM Sans",
+    sans-serif;
+  letter-spacing: -0.025em;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid #fff8;
+}
+#work .project-view span {
+  display: inline;
+}
+#work .project-view svg {
+  width: 1.2em;
+  height: 1.2em;
+  padding: 0;
+  box-shadow: none;
+  background: none;
+  color: inherit;
+  transition: none;
+}
+#work .project-link:hover .project-view {
+  border-color: var(--accent);
+}
+#work .project-link:focus-visible {
+  outline: none;
+}
+#work .project-link:focus-visible .project-view {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+/* Product plates. Size the hardware against both dimensions of its stage. */
+#work .project-image {
+  container-type: size;
+  isolation: isolate;
+  position: relative;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.4;
+  overflow: hidden;
+  border-radius: clamp(10px, 1.15vw, 24px);
+  background: linear-gradient(
+    140deg,
+    var(--light),
+    var(--mid) 54%,
+    var(--shade)
+  );
+}
+#work.pinned .project-image {
+  aspect-ratio: auto;
+  height: 100%;
+}
+#work .project-image::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: -1;
+  background: linear-gradient(
+    120deg,
+    #fff3 8%,
+    transparent 24%,
+    #0002 33%,
+    transparent 37%,
+    #fff3 54%,
+    #0001 60%,
+    transparent 74%
+  );
+}
+#work .project-image img {
+  max-height: none;
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+#work-card-0 {
+  --light: #ecebe1;
+  --mid: #b0b2a5;
+  --shade: #686f67;
+}
+#work-card-1 {
+  --light: #ffe0ae;
+  --mid: #cd8355;
+  --shade: #844123;
+}
+#work-card-2 {
+  --light: #323028;
+  --mid: #594537;
+  --shade: #140f0e;
+}
+#work-card-3 {
+  --light: #e0e3c5;
+  --mid: #a0a27a;
+  --shade: #4f522c;
+}
+#work-card-4 {
+  --light: #bdc2c4;
+  --mid: #6a7076;
+  --shade: #353c45;
+}
+#work-card-5 {
+  --light: #cee5da;
+  --mid: #76a08e;
+  --shade: #436353;
+}
+.phones span,
+.handset {
+  grid-area: 1/1;
+  position: relative;
+  width: min(34cqw, 38cqh);
+  padding: 0.88%;
+  background: #090909;
+  border-radius: 15% / 7.3%;
+  box-shadow:
+    0 0 0 0.17cqw #7d7d76,
+    0 0 0 0.3cqw #e4e1db,
+    0 0 0 0.44cqw #292823,
+    0 1cqw 1.3cqw #17170850,
+    1cqw 5cqw 6cqw -2cqw #1613099c;
+}
+#work .phones img,
+#work .handset img {
+  border-radius: 13.2% / 6.1%;
+}
+.phones span::after,
+.handset::after {
+  content: "";
+  position: absolute;
+  top: 3%;
+  left: 34%;
+  width: 32%;
+  height: 3.4%;
+  background: #090909;
+  border-radius: 100px;
+}
+.phones span:first-child {
+  z-index: 1;
+}
+.phones span:nth-child(2) {
+  transform: translate(-83%, 1%) rotate(-11deg) scale(0.85);
+}
+.phones span:nth-child(3) {
+  transform: translate(83%, 1%) rotate(11deg) scale(0.85);
+}
+.display {
+  position: relative;
+  width: min(82cqw, 123cqh);
+  background: #131313;
+  padding: 1.35% 1.35% 2.5%;
+  border-radius: 1.9cqw 1.9cqw 0.4cqw 0.4cqw;
+  box-shadow:
+    inset 0 0 0 0.2cqw #ccc,
+    inset 0 0 0 0.33cqw #363635,
+    0 2cqw 4cqw -2cqw #0006;
+}
+.display::before {
+  content: "";
+  position: absolute;
+  width: 115%;
+  height: 3.6%;
+  left: -7.5%;
+  bottom: -2%;
+  border-radius: 0.2cqw 0.2cqw 5% 5% / 0.2cqw 0.2cqw 95% 95%;
+  background:
+    linear-gradient(#fff6, #0001 38%, #0009 84%, #000d),
+    linear-gradient(
+      90deg,
+      #676767,
+      #eee 1%,
+      #888 3%,
+      #c2c2c2 6%,
+      #ddd 50%,
+      #bcbcbc 94%,
+      #888 97%,
+      #eee 99%,
+      #666
+    );
+  box-shadow:
+    0 0.9cqw 0.9cqw -0.65cqw #000e,
+    0 1.35cqw 1.8cqw -0.4cqw #0007;
+}
+.display::after {
+  content: "";
+  position: absolute;
+  width: 19%;
+  height: 1.3%;
+  left: 40.5%;
+  bottom: 0.3%;
+  border-radius: 0 0 1cqw 1cqw;
+  background: linear-gradient(90deg, #666, #aaa 6%, #bbb 94%, #666);
+}
+#work .display img {
+  border-radius: 0.65cqw 0.65cqw 0 0;
+}
+@media (max-width: 900px), (aspect-ratio < 11/10) {
+  #work {
+    --bar: clamp(76px, 12svh, 120px);
+    --pad: clamp(18px, 5vw, 44px);
+    --gutter: clamp(16px, 3.6svh, 38px);
+  }
+  #work.pinned .work-pin {
+    display: block;
+  }
+  #work.pinned .work-directory {
+    height: var(--bar);
+    justify-content: end;
+  }
+  #work.pinned .section-heading {
+    margin: 0;
+  }
+  #work.pinned .project-index {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+  }
+  .project-index button,
+  .project-index button:last-child {
+    height: 36px;
+    background: linear-gradient(#494945, #494945) center / 100% 2px no-repeat;
+    border: 0;
+  }
+  .project-index button[aria-pressed="true"] {
+    background-image: linear-gradient(var(--accent), var(--accent));
+  }
+  .project-index button[aria-pressed="true"]::after,
+  .project-index button > * {
+    display: none;
+  }
+  #work .project-info {
+    display: block;
+  }
+  #work .project-type {
+    margin-bottom: 10px;
+  }
+  #work .project-info h3 {
+    font-size: clamp(33px, 9.4vw, 54px);
+  }
+  #work .project-info p {
+    margin-top: 10px;
+    font-size: clamp(15px, 2svh, 20px);
+  }
+  #work .project-view {
+    margin-top: 2.6svh;
+    font-size: 16px;
+  }
+  #work.pinned .project-link {
+    padding-top: 0;
+    grid-template-rows: minmax(0, 105vw) auto;
+    align-content: center;
+  }
+}
+@media (max-height: 540px) and (min-width: 600px) {
+  #work {
+    --bar: 0px;
+    --gutter: 16px;
+    --pad: 3vw;
+  }
+  #work.pinned .work-pin {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+  }
+  #work.pinned .work-directory {
+    height: 100svh;
+    justify-content: center;
+  }
+  #work.pinned .project-index {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  #work.pinned .section-heading {
+    margin-bottom: 14px;
+  }
+  #work-title {
+    font-size: 21px;
+  }
+  #work .project-index button {
+    height: 9svh;
+    background: none;
+    font-size: min(3.08vw, 5.5svh);
+    border-top: 1px solid #fff2;
+  }
+  #work .project-index button > * {
+    display: block;
+  }
+  #work .project-info {
+    display: flex;
+  }
+  #work.pinned .project-info h3 {
+    display: none;
+  }
+  #work .project-info p {
+    font-size: 13px;
+    margin: 0;
+  }
+  #work .project-type {
+    margin-bottom: 5px;
+  }
+  #work .project-view {
+    font-size: 13px;
+  }
+  #work.pinned .project-link {
+    padding-top: var(--gutter);
+    gap: 14px;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+}
+
+/* Art direction follows the proportions of each site's own imagery. */
+#work [data-project="worlds"] .project-image img {
+  height: 100%;
+  object-fit: cover;
+  scale: 1.055;
+}
+.tablet {
+  width: min(82cqw, 105cqh);
+  padding: 2%;
+  border-radius: 3.9cqw;
+  background: #101010;
+  box-shadow:
+    0 0 0 0.2cqw #aaa,
+    0 0.45cqw 0 0.25cqw #343535,
+    0 1cqw 1cqw #0005,
+    0 6cqw 6cqw -3cqw #1119;
+  transform: perspective(140cqw) rotateX(15deg) rotateZ(-11deg);
+}
+#work .tablet img {
+  border-radius: 2cqw;
+}
+#work [data-project="portfolio"] .display {
+  grid-area: 1/1;
+  width: min(72cqw, 116cqh);
+  margin-right: 8%;
+}
+.handset {
+  width: min(19cqw, 32cqh);
+  align-self: center;
+  justify-self: end;
+  margin-right: 7%;
+  padding: 0.54%;
+  transform: translateY(13%);
+}
+#work [data-project="procure"] .tablet {
+  transform: perspective(160cqw) rotateY(-14deg) rotateZ(6deg);
+  width: min(83cqw, 107cqh);
+}
+#work [data-project="fredelle"] .project-image {
+  background: #f1e5d7 url("../assets/images/projects/fredelle-jewels.jpg")
+    center 61% / cover;
+}
+#work [data-project="fredelle"] .project-image::before {
+  background: linear-gradient(30deg, #37130070, transparent 75%);
+}
+#work [data-project="fredelle"] img {
+  width: min(83cqw, 133cqh);
+  border-radius: 0.72cqw;
+  box-shadow: 0 3cqw 8cqw #220e0166;
+}
+#work [data-project="ember"] .project-image {
+  background: #171711 url("../assets/images/projects/ember-feast.webp") center
+    bottom / cover;
+  align-items: start;
+}
+#work [data-project="ember"] .project-image::before {
+  display: none;
+}
+#work [data-project="ember"] img {
+  width: min(102cqw, 168cqh);
+  max-width: none;
+  mask-image: linear-gradient(black 72%, transparent 84%);
+}
+@container (aspect-ratio < 1) {
+  .phones span:first-child {
+    width: min(49cqw, 39cqh);
+  }
+  .phones span:nth-child(2) {
+    transform: translate(-100%, 1%) rotate(-9deg);
+  }
+  .phones span:nth-child(3) {
+    transform: translate(100%, 1%) rotate(9deg);
+  }
+}
+
+/* Only the second image may show through an inert card. Its link, caption
+   and focus target remain disabled until it becomes the leading project. */
+#work.pinned .work-track {
+  isolation: isolate;
+}
+#work.pinned .project-card:is(.departing, .arriving) .project-image {
+  visibility: visible;
+}
+#work.pinned .departing .project-image {
+  clip-path: inset(0 0 calc(var(--mix) * 100%) 0);
+}
+#work.pinned .arriving .project-image {
+  clip-path: inset(calc((1 - var(--mix)) * 100%) 0 0 0);
+}
+#work.pinned .departing .project-image > * {
+  translate: 0 calc(-8cqh * var(--mix));
+}
+#work.pinned .arriving .project-image > * {
+  translate: 0 calc(8cqh * (1 - var(--mix)));
+}
+#work.pinned .project-card:is(.departing, .arriving) .project-info > div {
+  opacity: var(--ink-in);
+  transform: translateY(calc(var(--shift) * min(5svh, 44px)));
+}
