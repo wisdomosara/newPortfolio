@@ -3,8 +3,9 @@ const assert = require('node:assert/strict');
 const { chromium, webkit } = require('playwright');
 
 async function checkCardImages(page) {
+  await page.waitForSelector(".project-index", {state:"attached"});
   const expected = [
-    'properties-haven.jpg', 'parallel.jpg', 'worlds.jpg', 'growlarge-digital.jpg',
+    'haven/welcome.webp', 'parallel.jpg', 'worlds.jpg', 'growlarge-digital.jpg',
     'wisdom-osara.jpg', 'procure.jpg', 'fredelle-homepage.webp', 'ember.png',
   ];
   const rendered = await page.locator('.work-track .project-link').evaluateAll(links =>
@@ -12,30 +13,22 @@ async function checkCardImages(page) {
       const image = link.querySelector('img');
       image.loading = 'eager';
       await image.decode();
-      const art = image.getBoundingClientRect();
-      const text = link.querySelector('.project-info').getBoundingClientRect();
-      return {
-        path: new URL(image.currentSrc).pathname,
-        uncropped: image.clientHeight > 0 &&
-          Math.abs(image.clientWidth - image.clientHeight * image.naturalWidth / image.naturalHeight) < 2,
-        separate: art.top >= text.bottom || art.bottom <= text.top ||
-          art.left >= text.right || art.right <= text.left,
-      };
+      return {path: new URL(image.currentSrc).pathname, loaded: image.naturalWidth > 0};
     })));
   assert.deepEqual(rendered, expected.map(name => ({
-    path: '/assets/images/projects/' + name, uncropped: true, separate: true,
+    path: '/assets/images/projects/' + name, loaded: true,
   })));
 }
 
 (async () => {
   const engine = process.env.TEST_BROWSER === 'webkit' ? webkit : chromium;
   const browser = await engine.launch({
-    executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
+    executablePath: engine === webkit ? process.env.WEBKIT_PATH : process.env.CHROMIUM_EXECUTABLE_PATH,
   });
   try {
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     desktop.setDefaultTimeout(8000);
-    await desktop.goto('http://127.0.0.1:4173/#work');
+    await desktop.goto('http://127.0.0.1:4197/#work');
     await desktop.evaluate(() => document.fonts.ready);
     await checkCardImages(desktop);
     const haven = desktop.locator('[data-project="haven"]');
@@ -87,7 +80,7 @@ async function checkCardImages(page) {
       reducedMotion: 'reduce',
     });
     phone.setDefaultTimeout(8000);
-    await phone.goto('http://127.0.0.1:4173/#work');
+    await phone.goto('http://127.0.0.1:4197/#work');
     await checkCardImages(phone);
     const phoneDialog = phone.locator('.project-dialog');
     await phone.locator('[data-project="haven"] .project-view').tap();

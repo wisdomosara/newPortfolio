@@ -41,6 +41,7 @@
       // Decide before the first paint. The page remains visible without JavaScript.
       (() => {
         const root = document.documentElement;
+        root.dataset.design = "pinned";
         if (
           matchMedia("(prefers-reduced-motion: reduce)").matches ||
           (location.hash && location.hash !== "#home")
@@ -71,15 +72,17 @@
     <link rel="stylesheet" href="./assets/css/portfolio.css?v=figtree-1" />
     <link
       rel="stylesheet"
-      href="./assets/css/scroll-scenes.css?v=taller-cards-1"
+      href="./assets/css/scroll-scenes.css?v=separate-layouts-1"
     />
     <link rel="stylesheet" href="./assets/css/identity.css?v=nav-no-replay-1" />
+    <link rel="stylesheet" href="./design/gallery.css?v=editorial-1" />
     <script src="./scripts/intro.js?v=stack-shutters" defer></script>
-    <script src="./scripts/portfolio.js?v=fredelle-homepage-1" defer></script>
+    <script src="./scripts/portfolio.js?v=gallery-2" defer></script>
     <script
-      src="./scripts/scroll-scenes.js?v=project-screens-2"
+      src="./scripts/scroll-scenes.js?v=editorial-1"
       defer
     ></script>
+    <script type="module" src="./design/pinned.js?v=editorial-1"></script>
   </head>
   <body>
     <div

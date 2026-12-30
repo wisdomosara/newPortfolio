@@ -1,12 +1,17 @@
 (() => {
   "use strict";
   const root = document.documentElement;
+  const customWork = root.hasAttribute("data-design") || new URLSearchParams(location.search).has("passage");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const cards = [...document.querySelectorAll(".work-track .project-card")];
+  const cards = customWork ? [] : [...document.querySelectorAll(".work-track .project-card")];
   const track = document.querySelector(".work-track");
   const stages = [...document.querySelectorAll(".process-scene")];
   const statementLines = [
-    ...document.querySelectorAll(".about-statement > span"),
+    ...document.querySelectorAll(
+      root.dataset.design === "pinned" && !root.dataset.look
+        ? ".about-section"
+        : ".about-statement > span",
+    ),
   ];
   const hero = document.querySelector(".hero");
   const contact = document.querySelector(".contact-section");
@@ -98,7 +103,7 @@
   }
   function configure() {
     motion = !reduced.matches;
-    pinned = motion;
+    pinned = motion && !customWork;
     root.classList.toggle("scroll-motion", motion);
     root.classList.toggle("scroll-scenes", pinned);
     // Keep every card readable in short viewports or with enlarged text.

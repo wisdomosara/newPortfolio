@@ -112,7 +112,9 @@
       event.preventDefault();
       closeMenu();
       if (location.hash !== hash) history.pushState(null, "", hash);
-      target.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth" });
+      const directJump = (root.classList.contains("in-passage") || root.dataset.design === "pinned") &&
+        Math.abs(target.getBoundingClientRect().top) > innerHeight * 1.35;
+      target.scrollIntoView({ behavior: reducedMotion.matches || directJump ? "instant" : "smooth" });
       if (!target.hasAttribute("tabindex")) {
         target.setAttribute("tabindex", "-1");
         target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
@@ -262,17 +264,23 @@
     let opener;
     let pressedBackdrop = false;
 
+    function finishClose() {
+      dialog.close();
+      // The queued close event can arrive after the next Tab in Passage.
+      if (root.classList.contains("in-passage")) restoreProjectFocus();
+    }
+
     function dismissProject() {
       if (!dialog.classList.contains("is-visible")) return;
       dialog.classList.remove("is-visible");
       const transitions = motionEnabled ? dialog.getAnimations() : [];
       if (!transitions.length) {
-        dialog.close();
+        finishClose();
         return;
       }
       // Keep the native focus trap and scroll lock in place during the exit.
       Promise.allSettled(transitions.map((transition) => transition.finished))
-        .then(() => dialog.close());
+        .then(finishClose);
     }
 
     function isBackdrop(event) {
@@ -370,12 +378,13 @@
       if (pressedBackdrop && isBackdrop(event)) dismissProject();
       pressedBackdrop = false;
     });
-    dialog.addEventListener("close", () => {
-      if (dialog.open) return;
+    function restoreProjectFocus() {
+      if (dialog.open || !opener) return;
       opener?.focus({ preventScroll: true });
       opener = undefined;
       root.classList.remove("modal-open");
       root.style.removeProperty("--modal-scrollbar-width");
-    });
+    }
+    dialog.addEventListener("close", restoreProjectFocus);
   }
 })();
