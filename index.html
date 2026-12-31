@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f5f1" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#040407" />
     <meta
       name="description"
       content="Wisdom Osara is a full stack developer crafting thoughtful digital experiences. Explore selected websites, applications, and experiments."
@@ -14,683 +14,195 @@
       content="Full stack development with an eye for design. Selected work, a little about me, and a place to start something good."
     />
     <meta property="og:type" content="website" />
-    <title>Wisdom Osara — Full Stack Developer</title>
-    <link rel="icon" href="./assets/images/monogram.svg" type="image/svg+xml" />
+    <title>Wisdom Osara — Full-stack developer</title>
     <link
-      rel="preload"
-      href="./assets/fonts/dm-sans-400.ttf"
-      as="font"
-      type="font/ttf"
-      crossorigin
+      rel="icon"
+      href="./design/collection/flux/mark.svg"
+      type="image/svg+xml"
     />
-    <link
-      rel="preload"
-      href="./assets/fonts/instrument-serif-italic.ttf"
-      as="font"
-      type="font/ttf"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="./assets/fonts/anton-regular.ttf"
-      as="font"
-      type="font/ttf"
-      crossorigin
-    />
-    <script>
-      // Decide before the first paint. The page remains visible without JavaScript.
-      (() => {
-        const root = document.documentElement;
-        root.dataset.design = "pinned";
-        if (
-          matchMedia("(prefers-reduced-motion: reduce)").matches ||
-          (location.hash && location.hash !== "#home")
-        ) {
-          root.classList.add("hero-enter");
-          return;
-        }
-        root.classList.add("intro-pending");
-        // A failed script or animation must never leave the page behind a curtain.
-        const fallback = setTimeout(() => {
-          root.classList.remove("intro-pending", "intro-leaving");
-          root.classList.add("hero-enter");
-          document.querySelector(".intro-screen")?.remove();
-          document.querySelectorAll("[data-intro-inert]").forEach((node) => {
-            node.inert = false;
-            node.removeAttribute("data-intro-inert");
-          });
-          document.querySelector(".skip-link")?.removeAttribute("tabindex");
-          document.dispatchEvent(new Event("portfolio:intro-ready"));
-        }, 4000);
-        document.addEventListener(
-          "portfolio:intro-ready",
-          () => clearTimeout(fallback),
-          { once: true },
-        );
-      })();
-    </script>
-    <link rel="stylesheet" href="./assets/css/portfolio.css?v=figtree-1" />
-    <link
-      rel="stylesheet"
-      href="./assets/css/scroll-scenes.css?v=separate-layouts-1"
-    />
-    <link rel="stylesheet" href="./assets/css/identity.css?v=nav-no-replay-1" />
-    <link rel="stylesheet" href="./design/gallery.css?v=editorial-1" />
-    <script src="./scripts/intro.js?v=stack-shutters" defer></script>
-    <script src="./scripts/portfolio.js?v=gallery-2" defer></script>
-    <script
-      src="./scripts/scroll-scenes.js?v=editorial-1"
-      defer
-    ></script>
-    <script type="module" src="./design/pinned.js?v=editorial-1"></script>
+    <link rel="stylesheet" href="./design/collection/flux/flux.css" />
+    <script type="module" src="./design/collection/flux/flux.js"></script>
+    <script type="module" src="./design/collection/flux/light.js"></script>
   </head>
-  <body>
-    <div
-      class="intro-screen"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="intro-greeting"
-    >
-      <div class="intro-panels" aria-hidden="true">
-        <span></span><span></span><span></span><span></span><span></span>
-      </div>
-      <div class="intro-message">
-        <p id="intro-greeting"><span>Hello.</span></p>
-        <span class="intro-signature">Wisdom Osara</span>
-      </div>
-      <button class="intro-skip" type="button">
-        Skip intro <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span>
-      </button>
-    </div>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="wordmark" href="#home" aria-label="Wisdom Osara, home"
-        >wo<span class="wordmark-dot">.</span></a
-      >
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#approach">Approach</a>
-      </nav>
-      <a class="header-contact" href="#contact"
-        >Let’s talk <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a
-      >
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Open navigation"
-        aria-expanded="false"
-        aria-controls="mobile-nav"
-      >
-        <span></span><span></span>
-      </button>
-      <nav
-        class="mobile-nav"
-        id="mobile-nav"
-        aria-label="Mobile navigation"
-        inert
-      >
-        <a href="#work">Selected work <span>01</span></a>
-        <a href="#about">A little about me <span>02</span></a>
-        <a href="#approach">The approach <span>03</span></a>
-        <a href="#contact">Let’s talk <span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a>
-      </nav>
-    </header>
-
+  <body id="home">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="up" viewBox="0 0 24 24">
+        <path
+          d="M4 20L20 4 M4 4H20V20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24">
+        <path
+          d="M12 2V22 M3 13L12 22L21 13"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        />
+      </symbol>
+    </svg>
     <main id="main">
-      <section
-        class="hero identity-hero"
-        id="home"
-        aria-labelledby="hero-title"
-      >
-        <div class="identity-visual hero-arrival" aria-hidden="true">
-          <div class="identity-image">
-            <img
-              src="./assets/images/studio.webp"
-              srcset="./assets/images/studio-mobile.webp 960w, ./assets/images/studio.webp 1536w"
-              sizes="100vw"
+      <section id="top" aria-label="Introduction">
+        <canvas aria-hidden="true"></canvas>
+        <header>
+          <a href="#top" aria-label="Wisdom Osara home"
+            ><img
+              width="62"
+              height="36"
+              src="./design/collection/flux/mark.svg"
               alt=""
-              width="1536"
-              height="1024"
-              fetchpriority="high"
-            />
-            <img
-              class="image-echo"
-              src="./assets/images/studio.webp"
-              srcset="./assets/images/studio-mobile.webp 960w, ./assets/images/studio.webp 1536w"
-              sizes="100vw"
-              alt=""
-              width="1536"
-              height="1024"
-            />
-          </div>
-        </div>
-        <div class="identity-copy">
-          <a
-            class="hero-scroll hero-arrival"
-            href="#work"
-            aria-label="Scroll to selected work"
-            ><span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12l7 7 7-7" /></svg></span></a
-          >
-          <p class="identity-greeting hero-arrival">Wisdom Osara</p>
-          <h1
-            class="identity-name"
-            id="hero-title"
-            tabindex="-1"
-            aria-label="Wisdom Osara, full stack developer"
-          >
-            <span class="name-mask"><span>Full stack</span></span>
-            <span class="name-mask"><span>developer.</span></span>
-          </h1>
-          <p class="identity-tagline hero-arrival">Creative ideas, thoughtfully built.</p>
-        </div>
-        <div class="identity-actions hero-arrival">
-          <a class="hero-button" href="#work"
-            >View work <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a
-          >
-          <a class="hero-button hero-button-outline" href="#contact"
-            >Let’s talk <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a
-          >
-        </div>
-      </section>
-
-      <section
-        class="work-section page-width section-space"
-        id="work"
-        aria-labelledby="work-title"
-      >
-        <div class="work-runway">
-          <div class="work-pin">
-            <div class="section-heading reveal">
-              <div>
-                <h2
-                  id="work-title"
-                  aria-label="Selected work. Ideas made real."
-                >
-                  <span class="heading-line"><span>Selected work.</span></span>
-                  <span class="heading-line"
-                    ><span><em>Ideas made real.</em></span></span
-                  >
-                </h2>
-              </div>
-              <p class="section-aside">
-                Products I’ve worked on, plus a few personal explorations.
-              </p>
-            </div>
-            <div class="work-window">
-              <div class="work-track">
-                <article
-                  class="project-card reveal"
-                  id="work-card-0"
-                  style="--card-index: 0; --project-tone: #dde3df"
-                >
-                  <a
-                    class="project-link"
-                    href="https://www.propertieshaven.com/"
-                    data-project="haven"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Explore Properties Haven project"
-                  >
-                    <div class="project-image">
-                      <img
-                        src="./assets/images/projects/properties-haven.jpg"
-                        alt="Properties Haven hero with a Nigerian property search over a waterfront skyline"
-                        width="1429"
-                        height="893"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="project-info">
-                      <div>
-                        <span class="project-type mono">PROPERTY PLATFORM</span>
-                        <h3>Properties Haven</h3>
-                        <p>
-                          Property discovery across Nigeria, with
-                          natural-language search.
-                        </p>
-                      </div>
-                      <span class="project-view">
-                        <span>View project</span>
-                        <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 12h12m-6-6v12" /></svg>
-                      </span>
-                    </div>
-                  </a>
-                </article>
-                <article
-                  class="project-card reveal"
-                  id="work-card-1"
-                  style="--card-index: 1; --project-tone: #e6dfd0"
-                >
-                  <a
-                    class="project-link"
-                    href="https://www.useparallel.com/"
-                    data-project="parallel"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Explore Parallel project"
-                  >
-                    <div class="project-image">
-                      <img
-                        src="./assets/images/projects/parallel.jpg"
-                        alt="Parallel hero with Find your life’s work and job search"
-                        width="1272"
-                        height="716"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="project-info">
-                      <div>
-                        <span class="project-type mono">CAREERS PLATFORM</span>
-                        <h3>Parallel</h3>
-                        <p>Helping people find work that fits.</p>
-                      </div>
-                      <span class="project-view">
-                        <span>View project</span>
-                        <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 12h12m-6-6v12" /></svg>
-                      </span>
-                    </div>
-                  </a>
-                </article>
-                <article
-                  class="project-card reveal"
-                  id="work-card-2"
-                  style="--card-index: 2; --project-tone: #e6ddd1"
-                >
-                  <a
-                    class="project-link"
-                    href="https://wrlds.co/"
-                    data-project="worlds"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Explore Worlds project"
-                  >
-                    <div class="project-image">
-                      <img
-                        src="./assets/images/projects/worlds.jpg"
-                        alt="Worlds hero with microdose humanity and early-access signup"
-                        width="1280"
-                        height="720"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="project-info">
-                      <div>
-                        <span class="project-type mono">MOBILE APP + WEBSITE</span>
-                        <h3>Worlds</h3>
-                        <p>A mobile app with real-time calls, available on the App Store and Google Play.</p>
-                      </div>
-                      <span class="project-view">
-                        <span>View project</span>
-                        <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 12h12m-6-6v12" /></svg>
-                      </span>
-                    </div>
-                  </a>
-                </article>
-                <article
-                  class="project-card reveal"
-                  id="work-card-3"
-                  style="--card-index: 3; --project-tone: #e1e3d6"
-                >
-                  <a
-                    class="project-link"
-                    href="https://www.growlargedigital.com/"
-                    data-project="growlarge"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Explore GrowLarge Digital project"
-                  >
-                    <div class="project-image">
-                      <img
-                        src="./assets/images/projects/growlarge-digital.jpg"
-                        alt="GrowLarge Digital agency hero over an elephant landscape"
-                        width="1425"
-                        height="891"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="project-info">
-                      <div>
-                        <span class="project-type mono">DIGITAL AGENCY</span>
-                        <h3>GrowLarge Digital</h3>
-                        <p>
-                          A digital agency spanning brand, web, and marketing.
-                        </p>
-                      </div>
-                      <span class="project-view">
-                        <span>View project</span>
-                        <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 12h12m-6-6v12" /></svg>
-                      </span>
-                    </div>
-                  </a>
-                </article>
-                <article
-                  class="project-card reveal"
-                  id="work-card-4"
-                  style="--card-index: 4; --project-tone: #dcdcd7"
-                >
-                  <a
-                    class="project-link"
-                    href="https://wisdomosara.com/"
-                    data-project="portfolio"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Explore Wisdom Osara project"
-                  >
-                    <div class="project-image">
-                      <img
-                        src="./assets/images/projects/wisdom-osara.jpg?v=full-hero-2"
-                        alt="The new Wisdom Osara portfolio hero with his name and full stack developer headline"
-                        width="1425"
-                        height="891"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="project-info">
-                      <div>
-                        <span class="project-type mono">PERSONAL PORTFOLIO</span>
-                        <h3>Wisdom Osara</h3>
-                        <p>
-                          My portfolio, built around clean design and considered
-                          motion.
-                        </p>
-                      </div>
-                      <span class="project-view">
-                        <span>View project</span>
-                        <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 12h12m-6-6v12" /></svg>
-                      </span>
-                    </div>
-                  </a>
-                </article>
-                <article
-                  class="project-card reveal"
-                  id="work-card-5"
-                  style="--card-index: 5; --project-tone: #e1e7d8"
-                >
-                  <a
-                    class="project-link"
-                    href="https://procure-platform-nine.vercel.app/"
-                    data-project="procure"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Explore Procure project"
-                  >
-                    <div class="project-image">
-                      <img
-                        src="./assets/images/projects/procure.jpg"
-                        alt="Procure homepage with Less chasing, More progress and a purchasing workspace preview"
-                        width="1425"
-                        height="990"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="project-info">
-                      <div>
-                        <span class="project-type mono">PROCUREMENT PLATFORM</span>
-                        <h3>Procure</h3>
-                        <p>
-                          A procurement platform connecting requests, approvals,
-                          orders, and deliveries.
-                        </p>
-                      </div>
-                      <span class="project-view">
-                        <span>View project</span>
-                        <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 12h12m-6-6v12" /></svg>
-                      </span>
-                    </div>
-                  </a>
-                </article>
-                <article
-                  class="project-card reveal"
-                  id="work-card-6"
-                  style="--card-index: 6; --project-tone: #eee8d9"
-                >
-                  <a
-                    class="project-link"
-                    href="https://fredelle-jewels.vercel.app/"
-                    data-project="fredelle"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Explore Fredelle Jewels project"
-                  >
-                    <div class="project-image">
-                      <img
-                        src="./assets/images/projects/fredelle-homepage.webp"
-                        alt="Fredelle Jewels storefront with the headline “A little gold. A lot of you.” beside a gold necklace and earrings"
-                        width="1440"
-                        height="900"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="project-info">
-                      <div>
-                        <span class="project-type mono">JEWELRY STOREFRONT</span>
-                        <h3>Fredelle Jewels</h3>
-                        <p>
-                          A white-and-gold jewelry storefront with animated
-                          collections, product details, and Instagram ordering.
-                        </p>
-                      </div>
-                      <span class="project-view">
-                        <span>View project</span>
-                        <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 12h12m-6-6v12" /></svg>
-                      </span>
-                    </div>
-                  </a>
-                </article>
-                <article
-                  class="project-card reveal"
-                  id="work-card-7"
-                  style="--card-index: 7; --project-tone: #ebd8c8"
-                >
-                  <a
-                    class="project-link"
-                    href="https://ember-restaurant-iota.vercel.app/"
-                    data-project="ember"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Explore EMBER project"
-                  >
-                    <div class="project-image">
-                      <img
-                        src="./assets/images/projects/ember.png"
-                        alt="EMBER restaurant homepage with Good Food. Big Mood. and fire-grilled food imagery"
-                        width="1265"
-                        height="712"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="project-info">
-                      <div>
-                        <span class="project-type mono">RESTAURANT PLATFORM</span>
-                        <h3>EMBER</h3>
-                        <p>
-                          A fire-grill restaurant concept with scroll-driven
-                          animation, menu browsing, and an order-to-delivery workflow.
-                        </p>
-                      </div>
-                      <span class="project-view">
-                        <span>View project</span>
-                        <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 12h12m-6-6v12" /></svg>
-                      </span>
-                    </div>
-                  </a>
-                </article>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="about-section" id="about" aria-labelledby="about-title">
-        <div class="page-width">
-          <div class="about-topline reveal">
-            <p>About me</p>
-            <span>Full stack developer</span>
-          </div>
-          <h2 class="about-statement" id="about-title">
-            <span>Engineering mind.</span><span>Creative eye.</span>
-          </h2>
-          <div class="about-bottom reveal">
-            <p>
-              I’m Wisdom. I build websites and applications, from the interface
-              to the systems behind it.
-            </p>
-            <a
-              class="about-resume"
+          /></a>
+          <nav aria-label="Main">
+            <a href="#work">Work<sup>08</sup></a
+            ><a href="#about">About</a
+            ><a
+              class="cv"
+              target="_blank"
+              rel="noopener"
               href="./resumedev.pdf?v=19f5eee2ac"
-              target="_blank"
-              rel="noopener noreferrer"
-              >View résumé <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a
+              >Résumé <svg><use href="#up" /></svg
+            ></a>
+          </nav>
+          <a href="#contact" class="cta"
+            >Get in touch <svg><use href="#up" /></svg
+          ></a>
+        </header>
+        <div class="title">
+          <h1>Wisdom Osara</h1>
+          <p class="mono">Full-stack developer</p>
+        </div>
+        <div class="horizon">
+          <span class="location"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
             >
+              <circle cx="12" cy="12" r="10.5" />
+              <ellipse cx="12" cy="12" rx="5" ry="10.5" />
+              <path d="M1.5 12h21M3 6.5q9 4 18 0M3 17.5q9-4 18 0" />
+            </svg>
+            Nigeria <time></time
+          ></span>
+          <a href="#work"
+            >Explore work
+            <span class="circle"
+              ><svg><use href="#down" /></svg></span
+          ></a>
+        </div>
+      </section>
+      <section id="work" aria-labelledby="work-title">
+        <div class="stage">
+          <div class="chapter">
+            <h2 id="work-title">Selected work</h2>
+            <span class="mono">08 projects</span>
+            <div class="index" role="group" aria-label="Choose a project"></div>
           </div>
-          <ul class="about-tools reveal" aria-label="Technologies">
-            <li>React</li>
-            <li>Next.js</li>
-            <li>React Native</li>
-            <li>JavaScript</li>
-            <li>Tailwind CSS</li>
-            <li>Node.js</li>
-            <li>Express</li>
-            <li>LoopBack.js</li>
-            <li>MongoDB</li>
-            <li>GraphQL</li>
-            <li>PostHog</li>
-            <li>AI automations</li>
+          <div id="gallery"></div>
+        </div>
+        <noscript>
+          <ul>
+            <li>
+              <a href="https://www.propertieshaven.com/">Properties Haven</a>
+            </li>
+            <li><a href="https://wrlds.co/">Worlds</a></li>
+            <li><a href="https://www.useparallel.com/">Parallel</a></li>
+            <li>
+              <a href="https://www.growlargedigital.com/">GrowLarge Digital</a>
+            </li>
+            <li>
+              <a href="https://fredelle-jewels.vercel.app/">Fredelle Jewels</a>
+            </li>
+            <li>
+              <a href="https://ember-restaurant-iota.vercel.app/">EMBER</a>
+            </li>
+            <li>
+              <a href="https://procure-platform-nine.vercel.app/">Procure</a>
+            </li>
+            <li><a href="https://wisdomosara.com/">Wisdom Osara</a></li>
           </ul>
-        </div>
+        </noscript>
       </section>
-
-      <section
-        class="process-section"
-        id="approach"
-        aria-labelledby="approach-title"
-      >
-        <div class="process-layout page-width">
-          <div class="process-intro">
-            <p class="section-kicker">How I work</p>
-            <h2 id="approach-title">Keep it considered.</h2>
+      <section id="about">
+        <div class="jobs">
+          <h2 class="mono">Current roles</h2>
+          <a
+            href="./resumedev.pdf?v=19f5eee2ac"
+            target="_blank"
+            rel="noopener"
+            class="cta"
+            >View résumé <svg><use href="#up" /></svg
+          ></a>
+          <div>
+            <strong>Properties Haven</strong>
+            <span>Chief Technology Officer</span>
+            <span>2025 — Present</span>
           </div>
-          <div class="process-scenes">
-            <article class="process-scene" id="process-understand">
-              <span class="process-index" aria-hidden="true">01</span>
-              <h3>Understand.</h3>
-              <p>Find the real problem.<br />Give the idea a direction.</p>
-            </article>
-            <article class="process-scene" id="process-build">
-              <span class="process-index" aria-hidden="true">02</span>
-              <h3>Build.</h3>
-              <p>Thoughtful interfaces.<br />Solid systems underneath.</p>
-            </article>
-            <article class="process-scene" id="process-refine">
-              <span class="process-index" aria-hidden="true">03</span>
-              <h3>Refine.</h3>
-              <p>Test. Adjust.<br />Make the details feel right.</p>
-            </article>
+          <div>
+            <strong>Parallel</strong>
+            <span>Senior Software Engineer</span>
+            <span>2020 — Present</span>
           </div>
-        </div>
-      </section>
-
-      <section
-        class="contact-section"
-        id="contact"
-        aria-labelledby="contact-title"
-      >
-        <div class="page-width">
-          <div class="contact-top reveal">
-            <p class="section-kicker">Have a project in mind?</p>
-          </div>
-          <a class="contact-hero reveal" href="mailto:wisdomosara@gmail.com"
-            ><h2 id="contact-title">
-              Let’s make<br /><em>something good.</em>
-            </h2>
-            <span class="contact-arrow" aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a
-          >
-          <div class="contact-bottom reveal">
-            <div class="email-row">
-              <a href="mailto:wisdomosara@gmail.com">wisdomosara@gmail.com</a
-              ><button
-                class="copy-email"
-                type="button"
-                aria-label="Copy email address"
-              >
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <rect x="8" y="8" width="12" height="13" rx="2" />
-                  <path
-                    d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"
-                  />
-                </svg></button
-              ><span class="copy-status mono" role="status"></span>
-            </div>
-            <a
-              class="contact-whatsapp"
-              href="https://wa.me/2348187190727"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Prefer WhatsApp? <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span></a
-            >
-          </div>
-          <footer class="site-footer">
-            <span class="mono"
-              >© <span id="year">2026</span> Wisdom Osara</span
-            >
-            <div class="footer-links">
-              <a
-                href="https://github.com/wisdomosara"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></a
-              ><a
-                href="https://twitter.com/OsaraWisdom"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Twitter / X <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></a
-              ><a href="tel:+2348187190727">Call me <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></a>
-            </div>
-            <a class="back-top mono" href="#home">Back to top <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" /></svg></a>
-          </footer>
         </div>
       </section>
     </main>
-    <dialog class="project-dialog" aria-labelledby="dialog-title">
-      <button
-        class="dialog-close"
-        type="button"
-        aria-label="Close project details"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" /></svg>
-      </button>
-      <header class="dialog-heading">
-        <p class="eyebrow" id="dialog-category"></p>
-        <h2 id="dialog-title"></h2>
-      </header>
-      <div class="dialog-scroll">
-        <div class="dialog-image">
-          <img id="dialog-image" alt="" />
+    <footer id="contact">
+      <div class="invitation">
+        <p class="mono">Get in touch</p>
+        <a class="reach" href="mailto:wisdomosara@gmail.com"
+          >Let’s talk <svg><use href="#up" /></svg
+        ></a>
+        <div class="mail">
+          <a href="mailto:wisdomosara@gmail.com">wisdomosara@gmail.com</a>
+          <button class="copy" aria-label="Copy email address">
+            <svg
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.6"
+            >
+              <rect x="8" y="8" width="13" height="13" rx="2" />
+              <path d="M16 6V3H3V16H6" />
+            </svg>
+          </button>
+          <span class="feedback" role="status"></span>
         </div>
-        <div class="dialog-content">
-          <div class="dialog-copy">
-            <p id="dialog-description"></p>
-            <ul class="dialog-tech" id="dialog-tech" aria-label="Technologies used"></ul>
-          </div>
-          <div class="dialog-meta">
-            <div class="dialog-links">
-              <a
-                class="pill-link"
-                id="dialog-link"
-                href="https://www.propertieshaven.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Visit website
-                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg>
-              </a>
-              <a class="pill-link dialog-store-link" id="dialog-app-store" target="_blank" rel="noopener noreferrer" hidden>App Store</a>
-              <a class="pill-link dialog-store-link" id="dialog-google-play" target="_blank" rel="noopener noreferrer" hidden>Google Play</a>
-            </div>
-            <p id="dialog-note" hidden></p>
-          </div>
+      </div>
+      <div class="bottom">
+        <span>© Wisdom Osara</span>
+        <div>
+          <a href="https://github.com/wisdomosara">GitHub</a>
+          <a href="https://twitter.com/OsaraWisdom">Twitter / X</a>
+          <a href="https://wa.me/2348187190727">WhatsApp</a>
+          <a href="tel:+2348187190727">Call</a>
         </div>
+        <a href="#top"
+          >Back to top <svg><use href="#down" /></svg
+        ></a>
+      </div>
+    </footer>
+    <dialog aria-labelledby="project-name">
+      <div class="modal">
+        <button class="circle close" aria-label="Close project" autofocus>
+          <svg
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.5"
+          >
+            <path d="M3 3 21 21 M21 3 3 21" />
+          </svg>
+        </button>
+        <p id="category" class="mono"></p>
+        <h2 id="project-name"></h2>
+        <p id="description"></p>
+        <p id="note"></p>
+        <div id="links"></div>
+        <img id="preview" alt="" />
+        <p id="tech"></p>
       </div>
     </dialog>
   </body>
