@@ -58,7 +58,6 @@ const sequence = [
   "fredelle",
   "ember",
   "procure",
-  "portfolio",
 ];
 sequence.forEach((key, i) => {
   const p = projects[key];
