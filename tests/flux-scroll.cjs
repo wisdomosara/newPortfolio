@@ -10,8 +10,8 @@ const names = [
   "Fredelle Jewels",
   "EMBER",
   "Procure",
-  "Wisdom Osara",
 ];
+const last = names.length - 1;
 async function exercise(p, width, height) {
   await p.setViewportSize({ width, height });
   await p.goto(url + "#work");
@@ -21,6 +21,9 @@ async function exercise(p, width, height) {
       Math.abs(document.querySelector("#work").getBoundingClientRect().top) < 2,
   );
   const buttons = p.locator(".index button");
+  assert.equal(await buttons.count(), names.length);
+  assert.equal(await p.locator("nav sup").textContent(), "07");
+  assert.equal(await p.locator(".chapter .mono").textContent(), "07 projects");
   const current = p.locator(".project:not([inert])");
   async function check(i) {
     assert.equal(await current.count(), 1);
@@ -66,7 +69,7 @@ async function exercise(p, width, height) {
     );
   }
   const stops = [];
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < names.length; i++) {
     await buttons.nth(i).click();
     await check(i);
     stops.push(await p.evaluate(() => scrollY));
@@ -206,7 +209,7 @@ async function exercise(p, width, height) {
         if (i > 1) await p.waitForTimeout(280);
         await p.mouse.wheel(0, 8 * direction);
       }
-      await landed(direction === 1 ? names.length - 1 : 0);
+      await landed(direction === 1 ? last : 0);
     }
     await buttons.nth(2).click();
     // Direction stays the same through several peaks, even after the wipe.
@@ -234,7 +237,7 @@ async function exercise(p, width, height) {
     await landed(3);
     for (const [i, direction] of [
       [0, -1],
-      [7, 1],
+      [last, 1],
     ]) {
       await buttons.nth(i - direction).click();
       // The second notch and a trailing diagonal movement must not release
@@ -293,10 +296,10 @@ async function exercise(p, width, height) {
     await swipe(110, 26);
     await swipe(110, 26);
     await landed(4);
-    await buttons.nth(6).tap();
+    await buttons.nth(last - 1).tap();
     await swipe(330);
     await swipe(340);
-    await landed(7);
+    await landed(last);
     await swipe(140);
     await p.waitForFunction(
       () => document.querySelector(".stage").getBoundingClientRect().top < -2,
@@ -351,21 +354,22 @@ async function exercise(p, width, height) {
       },
       [from, to],
     );
-  assert.deepEqual(await scrub(stops[7], stops[6]), {
+  assert.deepEqual(await scrub(stops[last], stops[last - 1]), {
     caption: true,
     moving: true,
   });
-  await landed(6);
-  await scrub(stops[6], stops[7]);
-  await scrub(stops[7], stops[6]);
-  await landed(6);
+  await landed(last - 1);
+  await scrub(stops[last - 1], stops[last]);
+  await scrub(stops[last], stops[last - 1]);
+  await landed(last - 1);
   await buttons.first().click();
   await scrub(stops[0], stops[1]);
   await landed(1);
   await buttons.nth(3).click();
   await p.emulateMedia({ reducedMotion: "reduce" });
   await p.waitForFunction(
-    () => document.querySelectorAll(".project:not([inert])").length === 8,
+    (count) => document.querySelectorAll(".project:not([inert])").length === count,
+    names.length,
   );
   await p.emulateMedia({ reducedMotion: "no-preference" });
   await p.waitForFunction(
